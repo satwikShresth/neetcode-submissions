@@ -1,0 +1,13 @@
+import heapq
+
+# (a+b)^2 - 2ab =  a^2 + b^2
+
+class Solution:
+    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:
+        ans = []
+
+        for idx, p in enumerate(points):
+            x, y = p
+            heapq.heappush(ans, (((x+y) ** 2) - (2*x*y), idx))
+
+        return [points[heapq.heappop(ans)[1]] for _ in range(k)]
